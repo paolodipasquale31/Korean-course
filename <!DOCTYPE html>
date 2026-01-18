@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Corso di lingua coreana</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-image: url("Korea.png");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: white;
+    }
+
+    .overlay {
+      background-color: rgba(0, 0, 0, 0.6);
+      min-height: 100vh;
+      padding: 40px;
+    }
+
+    h2 {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1.2em;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 1em;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    input {
+      padding: 8px;
+      font-size: 1em;
+      margin-top: 10px;
+      display: block;
+    }
+
+    .result {
+      margin-top: 10px;
+      font-size: 1.3em;
+      font-weight: bold;
+    }
+
+    a {
+      display: inline-block;
+      margin-top: 30px;
+      color: #ffd700;
+      font-size: 1.2em;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="overlay">
+
+    <h2>Corso di lingua coreana.</h2>
+
+    <p>Scopriamo insieme questa meravigliosa lingua!</p>
+
+    <p>Prima di iniziare, vediamo se ti piace!</p>
+
+    <!-- Bottone ciao -->
+    <button onclick="traduciCiao()">ciao</button>
+    <div id="ciao" class="result"></div>
+
+    <!-- Nome -->
+    <input type="text" id="nome" placeholder="Scrivi il tuo nome">
+    <button onclick="traduciNome()">Traduci il mio nome</button>
+    <div id="nomeCoreano" class="result"></div>
+
+    <!-- Link -->
+    <a href="menu.html">Se ti piace allora comincia il corso</a>
+
+  </div>
+
+  <script>
+    function traduciCiao() {
+      document.getElementById("ciao").innerText = "안녕하세요";
+    }
+
+    function traduciNome() {
+      const nome = document.getElementById("nome").value;
+      if (nome.trim() !== "") {
+        document.getElementById("nomeCoreano").innerText =
+          "제 이름은 " + nome + "입니다";
+      }
+    }
+  </script>
+
+</body>
+</html>
